@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ship specifications</title>
+</head>
+<body>
+    <h1>Ship specifications</h1>
+
+    <% if (ship_specifications.length === 0) { %>
+        <p>No specifications found for this ship.</p>
+    <% } else { %>
+        <% ship_specifications.forEach(specification => { %>
+            <section>
+                <h2>Ship #<%= specification.ship_id %></h2>
+                <dl>
+                    <dt>HP pool</dt>
+                    <dd><%= specification.hp_pool %></dd>
+
+                    <dt>Speed</dt>
+                    <dd><%= specification.speed %></dd>
+
+                    <dt>Main battery damage</dt>
+                    <dd><%= specification.main_battery_dmg %></dd>
+
+                    <dt>Secondary battery damage</dt>
+                    <dd><%= specification.secondary_battery_dmg %></dd>
+
+                    <dt>AA defence damage</dt>
+                    <dd><%= specification.aa_defence_dmg %></dd>
+                </dl>
+            </section>
+        <% }) %>
+    <% } %>
+
+    <p><a href="/ships">Back to ships</a></p>
+</body>
+</html>

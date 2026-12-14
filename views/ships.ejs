@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ships</title>
+</head>
+<body>
+    <h1>Ships</h1>
+
+    <ul>
+    <% ships.forEach(ship => { %>
+        <li>
+            <a href="/ships/<%= ship.id %>"><%= ship.nama_kapal %></a>
+            (ID: <%= ship.id %>, user ID: <%= ship.user_id %>, type ID: <%= ship.ship_type_id %>)
+            <form action="/ships/<%= ship.id %>/delete" method="POST">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+    <% }) %>
+    </ul>
+
+    <h2>Add a ship</h2>
+    <form action="/ships" method="POST">
+        <label for="nama_kapal">Ship name:</label>
+        <input type="text" id="nama_kapal" name="nama_kapal" required>
+
+        <label for="user_id">Owner:</label>
+        <select id="user_id" name="user_id" required>
+            <% users.forEach(user => { %>
+                <option value="<%= user.id %>"><%= user.nama %></option>
+            <% }) %>
+        </select>
+
+        <label for="ship_type_id">Ship type:</label>
+        <select id="ship_type_id" name="ship_type_id" required>
+            <% shipTypes.forEach(type => { %>
+                <option value="<%= type.id %>"><%= type.nama_tipe %></option>
+            <% }) %>
+        </select>
+
+        <button type="submit">Add ship</button>
+    </form>
+</body>
+</html>
